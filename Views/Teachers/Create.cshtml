@@ -1,0 +1,58 @@
+﻿@model SMS.Models.Entities.Teacher
+
+@{
+    ViewData["Title"] = "Add Teacher";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 card shadow p-4 border-top border-primary border-4">
+        <h2 class="text-primary"><i class="fa fa-chalkboard-teacher"></i> Add New Teacher</h2>
+        <hr />
+
+        <form asp-action="Create">
+            @* Identity aur Validation ke saare errors yahan nazar ayenge *@
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3 fw-bold"></div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Full Name</label>
+                <input name="FullName" class="form-control" placeholder="e.g. Salar Khan" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Official Email</label>
+                <input name="Email" type="email" class="form-control" placeholder="teacher@sms.com" required />
+                <span class="text-danger">@Html.ValidationMessage("Email")</span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Password</label>
+                <input name="Password" type="password" class="form-control" placeholder="Min 6 chars + Special Char" required />
+            </div>
+
+            <hr />
+            @* Teacher Profile Fields *@
+            <div class="mb-3">
+                <label asp-for="Department" class="form-label fw-bold"></label>
+                <input asp-for="Department" class="form-control" placeholder="Computer Science" />
+                <span asp-validation-for="Department" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Designation" class="form-label fw-bold"></label>
+                <input asp-for="Designation" class="form-control" placeholder="Senior Lecturer" />
+                <span asp-validation-for="Designation" class="text-danger"></span>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn btn-primary fw-bold">Register Teacher</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

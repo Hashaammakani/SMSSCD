@@ -1,0 +1,152 @@
+﻿@model SMS.Models.ViewModels.StudentDashboardViewModel
+
+@{
+    ViewData["Title"] = "Student Portal";
+}
+
+<div class="container py-4">
+    @* --- TOP SECTION: Action Bar --- *@
+    <div class="row mb-4">
+        <div class="col-12 d-flex justify-content-between align-items-center bg-light p-3 rounded shadow-sm">
+            <h4 class="m-0 text-primary fw-bold">Academic Overview</h4>
+            <a asp-controller="Students" asp-action="DownloadTranscript" class="btn btn-danger">
+                <i class="fa-solid fa-file-pdf me-2"></i>Download Full Transcript
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        @* --- LEFT SIDE: Profile Info --- *@
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm border-0 border-top border-primary border-4">
+                <div class="card-body text-center">
+                    <div class="mb-3 text-primary"><i class="fas fa-user-circle fa-4x"></i></div>
+                    <h4 class="fw-bold">@Model.StudentName</h4>
+                    <p class="text-muted mb-1">@Model.RegId</p>
+                    <hr />
+                    <div class="text-center">
+                        <small class="text-muted d-block text-uppercase fw-bold" style="font-size: 0.7rem;">Enrolled Courses</small>
+                        <span class="badge bg-info fs-5 mt-1">@Model.MyCourses.Count</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @* --- NEW SECTION: Offered Courses --- *@
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white py-3">
+                        <h6 class="m-0 font-weight-bold text-dark">
+                            <i class="fa-solid fa-plus-circle me-2 text-success"></i>Available Courses (Offered)
+                        </h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-4">Course Details</th>
+                                        <th class="text-center">Credits</th>
+                                        <th class="text-center">Instructor</th>
+                                        <th class="text-end px-4">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var course in Model.OfferedCourses)
+                                    {
+                                        <tr>
+                                            <td class="ps-4">
+                                                <div class="fw-bold text-dark">@course.Title</div>
+                                                <small class="text-muted">@course.CourseCode</small>
+                                            </td>
+                                            <td class="text-center">@course.Credits</td>
+                                            <td class="text-center">
+                                                <small>@(course.Teacher?.User?.FullName ?? "TBA")</small>
+                                            </td>
+                                            <td class="text-end px-4">
+                                                <form asp-controller="Students" asp-action="EnrollNow" method="post">
+                                                    <input type="hidden" name="courseId" value="@course.Id" />
+                                                    <button type="submit" class="btn btn-sm btn-success">
+                                                        <i class="fa-solid fa-user-plus me-1"></i> Enroll Now
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* --- RIGHT SIDE: Detailed Course List --- *@
+        <div class="col-md-9">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h6 class="m-0 font-weight-bold text-dark">
+                        <i class="fa-solid fa-book-open me-2 text-primary"></i>My Enrolled Courses
+                    </h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">Course Details</th>
+                                    <th class="text-center">Credits</th>
+                                    <th class="text-center">Instructor</th>
+                                    <th class="text-center">Marks</th>
+                                    <th class="text-center">Grade</th>
+                                    <th class="text-end px-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.MyCourses)
+                                {
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="fw-bold text-dark">@item.Course?.Title</div>
+                                            <small class="text-muted">Code: @item.Course?.CourseCode</small>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="text-dark">@item.Course?.Credits</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <small class="text-muted">@(item.Course?.Teacher?.User?.FullName ?? "Staff")</small>
+                                        </td>
+                                        <td class="text-center">
+                                            @if (item.Marks.HasValue)
+                                            {
+                                                <span class="fw-bold">@item.Marks</span>
+                                        
+                                                <small class="text-muted">/100</small>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted small">--</span>
+                                            }
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge @(string.IsNullOrEmpty(item.Grade) ? "bg-light text-dark" : "bg-info")">
+                                                @(item.Grade ?? "Pending")
+                                            </span>
+                                        </td>
+                                        <td class="text-end px-4">
+                                            <a asp-controller="Attendances" asp-action="Index"
+                                               asp-route-courseId="@item.CourseId"
+                                               class="btn btn-sm btn-outline-secondary">
+                                                <i class="fa-solid fa-calendar-check me-1"></i> Attendance
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,84 @@
+﻿@model SMS.Models.ViewModels.TeacherDashboardViewModel
+@{
+    ViewData["Title"] = "Teacher Dashboard";
+}
+
+<div class="container py-4">
+    @* --- WELCOME BAR --- *@
+    <div class="row mb-4">
+        <div class="col-12 bg-white p-4 rounded shadow-sm border-start border-primary border-5 d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="fw-bold mb-0 text-dark">Professor @Model.TeacherName</h2>
+                <p class="text-muted mb-0">Managing @Model.AssignedCoursesCount Courses and @Model.TotalStudentsCount Students</p>
+            </div>
+            <i class="fa-solid fa-chalkboard-user fa-3x text-light"></i>
+        </div>
+    </div>
+
+    <div class="row">
+        @* --- STATS SIDEBAR --- *@
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-primary text-white mb-4">
+                <div class="card-body text-center">
+                    <h6 class="text-uppercase small">Active Classes</h6>
+                    <h2 class="display-5 fw-bold">@Model.AssignedCoursesCount</h2>
+                </div>
+            </div>
+        </div>
+
+        @* --- COURSE LIST --- *@
+        <div class="col-md-9">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold"><i class="fa-solid fa-book me-2 text-primary"></i>My Assigned Courses</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">Course Info</th>
+                                    <th class="text-center">Credits</th>
+                                    <th class="text-end px-4">Class Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var course in Model.MyCourses)
+                                {
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="fw-bold text-dark">@course.Title</div>
+                                            <small class="text-muted">@course.CourseCode</small>
+                                        </td>
+                                        <td class="text-center">@course.Credits</td>
+                                        <td class="text-end px-4">
+                                            <div class="btn-group gap-1">
+                                                @* Option 1: Registered Students *@
+                                                <a asp-controller="Enrollments" asp-action="CourseStudents" asp-route-courseId="@course.Id"
+                                                   class="btn btn-sm btn-info text-white" title="View Students">
+                                                    <i class="fa-solid fa-users"></i> Students
+                                                </a>
+
+                                                @* Option 2: Mark Attendance *@
+                                                <a asp-controller="Attendances" asp-action="Create" asp-route-courseId="@course.Id"
+                                                   class="btn btn-sm btn-success" title="Mark Attendance">
+                                                    <i class="fa-solid fa-calendar-check"></i> Attendance
+                                                </a>
+
+                                                @* Option 3: Update Marks *@
+                                                <a asp-controller="Enrollments" asp-action="UpdateCourseMarks" asp-route-courseId="@course.Id"
+                                                   class="btn btn-sm btn-warning text-dark" title="Update Marks">
+                                                    <i class="fa-solid fa-pen-to-square"></i> Marks
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

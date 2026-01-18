@@ -1,0 +1,60 @@
+﻿@model SMS.Models.Entities.Student
+
+@{
+    ViewData["Title"] = "Register Student";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 card shadow p-4">
+        <h2 class="text-primary"><i class="fa fa-user-plus"></i> Register Student</h2>
+        <hr />
+
+        <form asp-action="Create">
+            @* 1️⃣ Ye summary Password aur Identity ke general errors dikhaye gi *@
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3 fw-bold"></div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Full Name</label>
+                <input name="FullName" class="form-control" placeholder="Enter Full Name" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Email Address</label>
+                @* 2️⃣ 'name="Email"' controller ke parameter se match karna chahiye *@
+                <input name="Email" type="email" class="form-control" placeholder="example@mail.com" required />
+                @* 3️⃣ Duplicate email ka error yahan nazar aayega *@
+                <span class="text-danger">@Html.ValidationMessage("Email")</span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Password</label>
+                <input name="Password" type="password" class="form-control" placeholder="Min 6 chars + Special Char" required />
+                <small class="text-muted">Must include at least one special character (e.g., @@, #, $)</small>
+            </div>
+
+            @* Student Entity Fields (RegId, Department etc) *@
+            <div class="mb-3">
+                <label asp-for="StudentRegId" class="form-label fw-bold"></label>
+                <input asp-for="StudentRegId" class="form-control" />
+                <span asp-validation-for="StudentRegId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Department" class="form-label fw-bold"></label>
+                <input asp-for="Department" class="form-control" />
+                <span asp-validation-for="Department" class="text-danger"></span>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary btn-lg">Register Student</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

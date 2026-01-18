@@ -1,0 +1,35 @@
+﻿@model SMS.Models.Entities.Teacher
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 shadow p-4 rounded bg-white border-top border-primary border-4">
+            <h4 class="mb-4">Edit Teacher Profile</h4>
+            <form asp-action="Edit">
+                @* 1. Ye dono hidden fields lazmi hain, inhein mat mitaiye ga *@
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="UserId" />
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Full Name</label>
+                    @* Teacher ka naam yahan se edit hoga *@
+                    <input name="FullName" value="@Model.User?.FullName" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Department" class="form-label fw-bold"></label>
+                    <input asp-for="Department" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Designation" class="form-label fw-bold"></label>
+                    <input asp-for="Designation" class="form-control" />
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary fw-bold">Save Changes</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

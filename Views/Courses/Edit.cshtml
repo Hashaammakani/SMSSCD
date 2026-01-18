@@ -1,0 +1,42 @@
+﻿@model SMS.Models.Entities.Course
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 shadow p-4 rounded bg-white border-top border-warning border-4">
+            <h4 class="mb-4"><i class="fa fa-edit"></i> Edit Course</h4>
+            <form asp-action="Edit">
+                @* 1. Ye hidden ID update ke liye lazmi hai *@
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="CourseCode" class="form-label fw-bold"></label>
+                    <input asp-for="CourseCode" class="form-control" />
+                    <span asp-validation-for="CourseCode" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label fw-bold"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Credits" class="form-label fw-bold"></label>
+                    <input asp-for="Credits" type="number" class="form-control" />
+                    <span asp-validation-for="Credits" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TeacherId" class="form-label fw-bold">Change Teacher</label>
+                    <select asp-for="TeacherId" class="form-control" asp-items="ViewBag.TeacherId"></select>
+                    <span asp-validation-for="TeacherId" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-warning fw-bold">Update Course</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
